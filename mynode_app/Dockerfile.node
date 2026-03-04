@@ -1,0 +1,14 @@
+FROM golang:latest AS builder
+
+LABEL maintainer="Arthur"
+LABEL env="production" 
+ 
+WORKDIR /app
+COPY . .                                    z
+
+RUN npm CGO_ENABLED=0 go build - ldflags="-s -w" -o main .go
+
+FROM scratch
+USER 1001
+COPY --from=builder /app/server /server 
+ENTRYPOINT [ "./server" ]
