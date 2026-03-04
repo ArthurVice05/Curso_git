@@ -1,12 +1,5 @@
-FROM node:18
-
+FROM golang:latest AS builder
 WORKDIR /app
-
-COPY package*.json ./
-RUN npm install
-
 COPY . .
-
-EXPOSE 3000
-
-CMD ["npm", "start"]
+RUN npm CGO_ENABLED=0 go build - ldflags="-s -w" -o main .go
+ENTRYPOINT [ "./main" ]
