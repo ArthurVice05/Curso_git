@@ -1,4 +1,7 @@
 FROM golang:latest AS builder
+LABEL maintainer="Arthur"
+LABEL env="production"
+
 WORKDIR /app
 COPY . .
 RUN npm CGO_ENABLED=0 go build - ldflags="-s -w" -o main .go
